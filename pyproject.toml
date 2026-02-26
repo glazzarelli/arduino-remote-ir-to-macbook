@@ -1,9 +1,13 @@
 [project]
 name = "mac-arduino-bridge"
 version = "0.1.0"
-description = "Add your description here"
+description = "Bidirectional serial bridge between macOS and an Elegoo Uno R3: IR remote control, CPU-temp LEDs/LCD, room climate monitoring, and CSV telemetry logging."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = [
     "pyserial>=3.5",
 ]
+
+[project.scripts]
+mac-arduino-bridge = "main:main"

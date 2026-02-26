@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "SWE Builder",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 200, "left": 100, "attrs": {} },
+    { "type": "wokwi-ir-receiver", "id": "ir", "top": 50, "left": 400, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": 50, "left": 500, "attrs": { "model": "DHT11" } },
+    { "type": "wokwi-lcd1602-i2c", "id": "lcd", "top": 50, "left": -150, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_red", "top": 50, "left": 100, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_yel", "top": 50, "left": 150, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_grn", "top": 50, "left": 200, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r_red", "top": 100, "left": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_yel", "top": 100, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_grn", "top": 100, "left": 190, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "uno:5V", "ir:VCC", "red", [] ],
+    [ "uno:GND", "ir:GND", "black", [] ],
+    [ "uno:11", "ir:DAT", "blue", [] ],
+    
+    [ "uno:5V", "dht:VCC", "red", [] ],
+    [ "uno:GND", "dht:GND", "black", [] ],
+    [ "uno:2", "dht:SDA", "green", [] ],
+    
+    [ "uno:5V", "lcd:VCC", "red", [] ],
+    [ "uno:GND", "lcd:GND", "black", [] ],
+    [ "uno:A4", "lcd:SDA", "cyan", [] ],
+    [ "uno:A5", "lcd:SCL", "magenta", [] ],
+    
+    [ "uno:7", "led_red:A", "red", [] ],
+    [ "led_red:C", "r_red:2", "black", [] ],
+    [ "r_red:1", "uno:GND", "black", [] ],
+    
+    [ "uno:6", "led_yel:A", "yellow", [] ],
+    [ "led_yel:C", "r_yel:2", "black", [] ],
+    [ "r_yel:1", "uno:GND", "black", [] ],
+    
+    [ "uno:5", "led_grn:A", "green", [] ],
+    [ "led_grn:C", "r_grn:2", "black", [] ],
+    [ "r_grn:1", "uno:GND", "black", [] ]
+  ]
+}

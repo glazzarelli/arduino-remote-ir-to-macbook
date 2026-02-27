@@ -40,9 +40,9 @@ static uint8_t serialIdx = 0;
 
 /** Set exactly one LED based on the temperature thresholds. */
 static void updateLEDs(float temp) {
-  digitalWrite(LED_GRN, temp < 60.0           ? HIGH : LOW);
-  digitalWrite(LED_YEL, temp >= 60.0 && temp < 80.0 ? HIGH : LOW);
-  digitalWrite(LED_RED, temp >= 80.0          ? HIGH : LOW);
+  digitalWrite(LED_GRN, temp < 50.0           ? HIGH : LOW);
+  digitalWrite(LED_YEL, temp >= 50.0 && temp < 65.0 ? HIGH : LOW);
+  digitalWrite(LED_RED, temp >= 65.0          ? HIGH : LOW);
 }
 
 /** Display room climate on LCD line 0.  Uses fixed-width formatting. */

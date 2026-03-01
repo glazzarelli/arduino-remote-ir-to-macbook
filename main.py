@@ -1,27 +1,29 @@
 """Mac-Arduino Bridge: bidirectional serial link between macOS and an Elegoo Uno R3.
 
 Features:
-  - Maps Samsung TV IR remote codes to macOS actions (volume, media controls)
+  - Maps Elegoo Mini IR remote codes to macOS actions (volume, media controls)
   - Sends Mac CPU temperature to the Arduino for LED display
   - Receives room temperature/humidity from a DHT11 sensor
   - Logs all telemetry to CSV for historical analysis
+
+This version uses asyncio for non-blocking IR command execution,
+ensuring fast response times even with rapid button presses.
 """
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import logging
 import os
 import signal
-import subprocess
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
-from types import FrameType
 
 import serial
 import serial.tools.list_ports
+import serial_asyncio
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -130,20 +132,20 @@ def detect_serial_port() -> str:
     sys.exit(1)
 
 
-def get_mac_cpu_temp() -> float:
+async def get_mac_cpu_temp() -> float:
     """Return the Mac CPU temperature in °C via ``osx-cpu-temp``."""
     try:
-        result = subprocess.run(
-            ["osx-cpu-temp"],
-            capture_output=True,
-            text=True,
-            timeout=5,
+        proc = await asyncio.create_subprocess_exec(
+            "osx-cpu-temp",
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
         )
-        return float(result.stdout.strip().replace("°C", ""))
+        stdout, _ = await asyncio.wait_for(proc.communicate(), timeout=5.0)
+        return float(stdout.decode().strip().replace("°C", ""))
     except FileNotFoundError:
         log.error("osx-cpu-temp not found — install with: brew install osx-cpu-temp")
         return 0.0
-    except (ValueError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, asyncio.TimeoutError) as exc:
         log.warning("Failed to read Mac CPU temp: %s", exc)
         return 0.0
 
@@ -167,18 +169,23 @@ def log_to_csv(room_temp: float, room_hum: float, mac_temp: float) -> None:
         ])
 
 
-def handle_ir_line(payload: str) -> None:
-    """Dispatch a macOS action if *payload* matches a known IR hex code."""
-    code = payload.strip()
-    action = IR_ACTIONS.get(code)
-    if action is None:
-        log.debug("Unknown IR code: %s", code)
+async def handle_ir_action(code: str, action: list[str]) -> None:
+    """Execute a macOS action asynchronously without blocking."""
+    if not action:  # Empty action list means unmapped button
         return
+    
     log.info("IR %s → %s", code, " ".join(action[:3]))
     try:
-        subprocess.run(action, timeout=5, check=False)
-    except subprocess.TimeoutExpired:
+        proc = await asyncio.create_subprocess_exec(
+            *action,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        await asyncio.wait_for(proc.wait(), timeout=5.0)
+    except asyncio.TimeoutError:
         log.warning("Action for IR code %s timed out", code)
+    except Exception as exc:
+        log.warning("Action for IR code %s failed: %s", code, exc)
 
 
 def handle_dht_line(payload: str) -> tuple[float, float]:
@@ -192,70 +199,100 @@ def handle_dht_line(payload: str) -> tuple[float, float]:
 
 
 # ---------------------------------------------------------------------------
-# Main loop
+# Asyncio Coroutines
 # ---------------------------------------------------------------------------
 
-_running = True
+
+async def serial_reader(reader: asyncio.StreamReader, room_state: dict) -> None:
+    """Read lines from Arduino and dispatch IR actions or update room state."""
+    while True:
+        try:
+            line_bytes = await reader.readline()
+            if not line_bytes:
+                break
+            
+            line = line_bytes.decode("utf-8", errors="replace").strip()
+            
+            if line.startswith("IR:"):
+                code = line[3:].strip()
+                action = IR_ACTIONS.get(code)
+                if action is None:
+                    log.debug("Unknown IR code: %s", code)
+                else:
+                    # Fire and forget - don't await, run concurrently
+                    asyncio.create_task(handle_ir_action(code, action))
+            
+            elif line.startswith("DHT:"):
+                room_temp, room_hum = handle_dht_line(line[4:])
+                room_state["temp"] = room_temp
+                room_state["hum"] = room_hum
+        
+        except Exception as exc:
+            log.error("Serial reader error: %s", exc)
+            break
 
 
-def _shutdown(signum: int, _frame: FrameType | None) -> None:
-    global _running
-    log.info("Received signal %s — shutting down …", signal.Signals(signum).name)
-    _running = False
+async def telemetry_sender(writer: asyncio.StreamWriter, room_state: dict) -> None:
+    """Periodically send Mac CPU temp to Arduino and log telemetry."""
+    while True:
+        try:
+            mac_temp = await get_mac_cpu_temp()
+            
+            # Send to Arduino
+            writer.write(f"MAC:{mac_temp}\n".encode("utf-8"))
+            await writer.drain()
+            
+            # Log to CSV
+            room_temp = room_state.get("temp", 0.0)
+            room_hum = room_state.get("hum", 0.0)
+            log_to_csv(room_temp, room_hum, mac_temp)
+            log.info(
+                "Room %.1f °C  Hum %.0f %%  Mac %.1f °C",
+                room_temp, room_hum, mac_temp,
+            )
+            
+            await asyncio.sleep(SEND_INTERVAL_S)
+        
+        except Exception as exc:
+            log.error("Telemetry sender error: %s", exc)
+            break
+
+
+async def async_main() -> None:
+    """Main async entry point: open serial and run concurrent tasks."""
+    port = os.environ.get("ARDUINO_PORT") or detect_serial_port()
+    init_csv(CSV_FILE)
+    
+    # Open serial connection
+    reader, writer = await serial_asyncio.open_serial_connection(url=port, baudrate=BAUD_RATE)
+    log.info("Serial open on %s @ %d baud", port, BAUD_RATE)
+    
+    # Wait for Arduino reset
+    await asyncio.sleep(2.0)
+    
+    # Shared state for room temp/humidity
+    room_state: dict[str, float] = {"temp": 0.0, "hum": 0.0}
+    
+    # Run both coroutines concurrently
+    try:
+        await asyncio.gather(
+            serial_reader(reader, room_state),
+            telemetry_sender(writer, room_state),
+        )
+    except KeyboardInterrupt:
+        log.info("Received interrupt — shutting down …")
+    finally:
+        writer.close()
+        await writer.wait_closed()
+        log.info("Serial closed. Goodbye.")
 
 
 def main() -> None:
-    """Entry-point: open serial, run the read/send loop, log telemetry."""
-    signal.signal(signal.SIGINT, _shutdown)
-    signal.signal(signal.SIGTERM, _shutdown)
-
-    port = os.environ.get("ARDUINO_PORT") or detect_serial_port()
-    init_csv(CSV_FILE)
-
-    ser = serial.Serial(port, BAUD_RATE, timeout=1)
-    log.info("Serial open on %s @ %d baud", port, BAUD_RATE)
-    time.sleep(2)  # Wait for Arduino to reset after connection
-
-    last_send: float = 0.0
-    room_temp: float = 0.0
-    room_hum: float = 0.0
-
+    """Entry-point: run the async event loop."""
     try:
-        while _running:
-            # --- Read from Arduino ---
-            if ser.in_waiting > 0:
-                try:
-                    line = ser.readline().decode("utf-8", errors="replace").strip()
-                except serial.SerialException as exc:
-                    log.error("Serial read error: %s", exc)
-                    break
-
-                if line.startswith("IR:"):
-                    handle_ir_line(line[3:])
-                elif line.startswith("DHT:"):
-                    room_temp, room_hum = handle_dht_line(line[4:])
-
-            # --- Send Mac CPU temp & log telemetry ---
-            now = time.monotonic()
-            if now - last_send >= SEND_INTERVAL_S:
-                mac_temp = get_mac_cpu_temp()
-                try:
-                    ser.write(f"MAC:{mac_temp}\n".encode("utf-8"))
-                except serial.SerialException as exc:
-                    log.error("Serial write error: %s", exc)
-                    break
-
-                log_to_csv(room_temp, room_hum, mac_temp)
-                log.info(
-                    "Room %.1f °C  Hum %.0f %%  Mac %.1f °C",
-                    room_temp, room_hum, mac_temp,
-                )
-                last_send = now
-
-            time.sleep(0.05)  # Avoid busy-waiting
-    finally:
-        ser.close()
-        log.info("Serial closed. Goodbye.")
+        asyncio.run(async_main())
+    except KeyboardInterrupt:
+        pass
 
 
 if __name__ == "__main__":

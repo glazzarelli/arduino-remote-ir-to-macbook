@@ -37,20 +37,47 @@ CSV_COLUMNS: list[str] = [
     "mac_cpu_temp_c",
 ]
 
-# Samsung TV remote IR hex codes → macOS shell commands
+# Elegoo Mini IR Remote hex codes → macOS shell commands
 IR_ACTIONS: dict[str, list[str]] = {
-    "12": [  # Vol Up
+    # Media controls (implemented)
+    "46": [  # VOL+
         "osascript", "-e",
-        "set volume output volume (output volume of (get volume settings) + 10)",
+        "set volume output volume (output volume of (get volume settings) + 5)",
     ],
-    "13": [  # Vol Down
+    "15": [  # VOL-
         "osascript", "-e",
-        "set volume output volume (output volume of (get volume settings) - 10)",
+        "set volume output volume (output volume of (get volume settings) - 5)",
     ],
-    "14": [  # Play / Pause
+    "40": [  # Play / Pause (>||)
         "osascript", "-e",
-        'tell application "Spotify" to playpause',
+        'tell application "System Events" to key code 49',
     ],
+    "43": [  # Fast Forward (>>|)
+        "osascript", "-e",
+        'tell application "System Events" to key code 124',
+    ],
+    "44": [  # Rewind (|<<)
+        "osascript", "-e",
+        'tell application "System Events" to key code 123',
+    ],
+
+    # Unmapped buttons (available for future actions)
+    "45": [],  # Power
+    "47": [],  # FUNC/STOP
+    "7": [],   # Down Arrow
+    "9": [],   # Up Arrow
+    "16": [],  # 0
+    "19": [],  # EQ
+    "D": [],   # ST/REPT
+    "C": [],   # 1
+    "18": [],  # 2
+    "5E": [],  # 3
+    "8": [],   # 4
+    "1C": [],  # 5
+    "5A": [],  # 6
+    "42": [],  # 7
+    "52": [],  # 8
+    "4A": [],  # 9
 }
 
 logging.basicConfig(

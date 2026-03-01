@@ -30,7 +30,7 @@ import serial.tools.list_ports
 BAUD_RATE: int = 9600
 SEND_INTERVAL_S: float = 5.0
 CSV_FILE: Path = Path(__file__).resolve().parent / "telemetry_data.csv"
-CSV_COLUMNS: list[str] = [
+CSV_COLUMNS: list[str] = [ 
     "timestamp",
     "room_temp_c",
     "room_humidity_pct",
@@ -62,14 +62,40 @@ IR_ACTIONS: dict[str, list[str]] = {
     ],
 
     # Unmapped buttons (available for future actions)
-    "45": [],  # Power
-    "47": [],  # FUNC/STOP
-    "7": [],   # Down Arrow
-    "9": [],   # Up Arrow
+    "45": [    # Power: Close Firefox and Sleep Mac
+        "osascript", "-e",
+        'tell application "Firefox" to quit',
+        "-e", 'delay 1',
+        "-e", 'tell application "System Events" to sleep',
+    ],
+    "47": [    # FUNC/STOP: Firefox Netflix Fullscreen
+        "osascript", "-e",
+        'tell application "Firefox" to activate',
+        "-e", 'open location "https://www.netflix.com"',
+        "-e", 'delay 2',
+        "-e", 'tell application "System Events" to keystroke "f" using {command down, control down}',
+    ],
+    "7": [     # Down Arrow: Navigate Down
+        "osascript", "-e",
+        'tell application "System Events" to key code 125',
+    ],
+    "9": [     # Up Arrow: Navigate Up
+        "osascript", "-e",
+        'tell application "System Events" to key code 126',
+    ],
     "16": [],  # 0
-    "19": [],  # EQ
-    "D": [],   # ST/REPT
-    "C": [],   # 1
+    "19": [    # EQ: Fullscreen Toggle (F)
+        "osascript", "-e",
+        'tell application "System Events" to keystroke "f"',
+    ],
+    "D": [     # ST/REPT: Back/Exit (Escape)
+        "osascript", "-e",
+        'tell application "System Events" to key code 53',
+    ],
+    "C": [     # 1: Select/Enter
+        "osascript", "-e",
+        'tell application "System Events" to key code 36',
+    ],
     "18": [],  # 2
     "5E": [],  # 3
     "8": [],   # 4

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """
-Generate a KiCad schematic from the Wokwi diagram.json.
+Generate the KiCad schematic.
 
-Circuit: Arduino UNO with IR Receiver, DHT11, I2C LCD, and 3 LEDs.
+Circuit: Arduino UNO with IR Receiver, DHT11, and 3 LEDs.
 
 Components:
   - U1: Arduino UNO R3
   - U2: IR Receiver (TSOP17xx) — connected to D11
   - U3: DHT11 — connected to D2
-  - J1: LCD 16x2 I2C connector — connected to A4 (SDA), A5 (SCL)
   - D1 + R1: Red LED + 220Ω — connected to D7
   - D2 + R2: Yellow LED + 220Ω — connected to D6
   - D3 + R3: Green LED + 220Ω — connected to D5
 
 Usage:
-    .venv/bin/python generate-wokwi-schematic.py
+    .venv/bin/python generate-schematic.py
 """
 
 import kicad_sch_api as ksa
@@ -45,7 +44,7 @@ LABEL_OFF = 2.54  # label text offset from wire endpoint
 
 
 def main():
-    sch = ksa.create_schematic("Wokwi Arduino Circuit")
+    sch = ksa.create_schematic("Arduino Circuit")
 
     # ═══════════════════════════════════════════════════════════
     # ARDUINO UNO R3 — Center of schematic
@@ -83,18 +82,6 @@ def main():
     d5 = pin(sch, "U1", "20")
     sch.wires.add(start=offset(d5, dx=-STUB), end=d5)
     sch.add_label("LED_GRN", position=offset(d5, dx=-STUB))
-
-    # --- Right-side analog pin stubs + labels (pins face RIGHT) ---
-
-    # SDA/A4 (pin 13) → LCD_SDA
-    a4 = pin(sch, "U1", "13")
-    sch.wires.add(start=a4, end=offset(a4, dx=STUB))
-    sch.add_label("LCD_SDA", position=offset(a4, dx=STUB))
-
-    # SCL/A5 (pin 14) → LCD_SCL
-    a5 = pin(sch, "U1", "14")
-    sch.wires.add(start=a5, end=offset(a5, dx=STUB))
-    sch.add_label("LCD_SCL", position=offset(a5, dx=STUB))
 
     # --- Power pin stubs (top = +5V facing UP, bottom = GND facing DOWN) ---
 
@@ -161,37 +148,6 @@ def main():
     sch.add_label("GND", position=offset(dht_gnd, dx=LABEL_OFF, dy=STUB))
 
     # ═══════════════════════════════════════════════════════════
-    # I2C LCD 16x2 — Right area (4-pin connector)
-    # Pins face LEFT: 1=GND, 2=VCC, 3=SDA, 4=SCL
-    # ═══════════════════════════════════════════════════════════
-    sch.components.add(
-        lib_id="Connector_Generic:Conn_01x04",
-        reference="J1",
-        value="LCD_16x2_I2C",
-        position=p(130, 58),
-    )
-
-    # Pin 1 → GND (extend LEFT)
-    lcd_p1 = pin(sch, "J1", "1")
-    sch.wires.add(start=offset(lcd_p1, dx=-STUB), end=lcd_p1)
-    sch.add_label("GND", position=offset(lcd_p1, dx=-STUB))
-
-    # Pin 2 → +5V (extend LEFT)
-    lcd_p2 = pin(sch, "J1", "2")
-    sch.wires.add(start=offset(lcd_p2, dx=-STUB), end=lcd_p2)
-    sch.add_label("+5V", position=offset(lcd_p2, dx=-STUB))
-
-    # Pin 3 → LCD_SDA (extend LEFT)
-    lcd_p3 = pin(sch, "J1", "3")
-    sch.wires.add(start=offset(lcd_p3, dx=-STUB), end=lcd_p3)
-    sch.add_label("LCD_SDA", position=offset(lcd_p3, dx=-STUB))
-
-    # Pin 4 → LCD_SCL (extend LEFT)
-    lcd_p4 = pin(sch, "J1", "4")
-    sch.wires.add(start=offset(lcd_p4, dx=-STUB), end=lcd_p4)
-    sch.add_label("LCD_SCL", position=offset(lcd_p4, dx=-STUB))
-
-    # ═══════════════════════════════════════════════════════════
     # RED LED + 220Ω RESISTOR
     # Pattern: LED_RED label → R1 pin1 → R1 pin2 → D1 pin1 → D1 pin2 → GND
     # ═══════════════════════════════════════════════════════════
@@ -246,7 +202,7 @@ def main():
     # ═══════════════════════════════════════════════════════════
     # SAVE
     # ═══════════════════════════════════════════════════════════
-    output = "wokwi-circuit.kicad_sch"
+    output = "circuit.kicad_sch"
     sch.save(output)
 
     print(f"Created: {output}")
@@ -255,7 +211,6 @@ def main():
     print("  U1: Arduino UNO R3")
     print("  U2: IR Receiver (TSOP17xx) on D11")
     print("  U3: DHT11 Sensor on D2")
-    print("  J1: LCD 16x2 I2C on A4/A5")
     print("  D1/R1: Red LED + 220Ω on D7")
     print("  D2/R2: Yellow LED + 220Ω on D6")
     print("  D3/R3: Green LED + 220Ω on D5")
@@ -264,8 +219,6 @@ def main():
     print("  +5V, GND — Power rails")
     print("  IR_DAT — D11 ↔ IR OUT")
     print("  DHT_DAT — D2 ↔ DHT DATA")
-    print("  LCD_SDA — A4 ↔ LCD SDA")
-    print("  LCD_SCL — A5 ↔ LCD SCL")
     print("  LED_RED — D7 ↔ R1")
     print("  LED_YEL — D6 ↔ R2")
     print("  LED_GRN — D5 ↔ R3")

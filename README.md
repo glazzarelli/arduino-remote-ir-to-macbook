@@ -8,9 +8,8 @@ Bidirectional serial link between a **MacBook Air 2019** and an **Elegoo Uno R3*
 |---|---------|-------------|
 | 1 | **IR Remote → Mac Actions** | Samsung TV remote signals are captured by the IR receiver, sent over serial, and mapped to macOS actions (volume up/down, Spotify play/pause) via `osascript`. |
 | 2 | **CPU Temp → LEDs** | Mac CPU temperature is read every 5 s and sent to the Arduino. Three LEDs indicate status: green (< 60 °C), yellow (60–80 °C), red (≥ 80 °C). |
-| 3 | **CPU Temp → LCD** | The same temperature is shown on the second line of a 16×2 I2C LCD. |
-| 4 | **Room Climate → LCD** | A DHT11 sensor reads room temperature and humidity every 3 s and displays them on the first line of the LCD. |
-| 5 | **Telemetry Logging** | All readings are appended to `telemetry_data.csv` (timestamps in UTC ISO-8601). |
+| 3 | **Room Climate Sensing** | A DHT11 sensor reads room temperature and humidity every 3 s and sends them over serial. |
+| 4 | **Telemetry Logging** | All readings are appended to `telemetry_data.csv` (timestamps in UTC ISO-8601). |
 
 ## Hardware
 
@@ -18,7 +17,6 @@ Bidirectional serial link between a **MacBook Air 2019** and an **Elegoo Uno R3*
 |-----------|-------------|-------|
 | IR Receiver (VS1838B) | D11 | Data pin |
 | DHT11 Temp/Humidity | D2 | Data pin |
-| LCD 1602 I2C (PCF8574) | A4 (SDA), A5 (SCL) | Address `0x27` |
 | Green LED + 220 Ω resistor | D5 | CPU temp < 60 °C |
 | Yellow LED + 220 Ω resistor | D6 | CPU temp 60–80 °C |
 | Red LED + 220 Ω resistor | D7 | CPU temp ≥ 80 °C |
@@ -52,7 +50,7 @@ Or manually:
 
 ```bash
 arduino-cli lib install "IRremote@4.4.1" "DHT sensor library@1.4.6" \
-  "Adafruit Unified Sensor@1.1.14" "LiquidCrystal I2C@1.1.2"
+  "Adafruit Unified Sensor@1.1.14"
 arduino-cli compile --fqbn arduino:avr:uno arduino/
 arduino-cli upload  --fqbn arduino:avr:uno -p /dev/cu.usbmodem14201 arduino/
 ```

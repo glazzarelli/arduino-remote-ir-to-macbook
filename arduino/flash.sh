@@ -41,7 +41,6 @@ echo "📦 Installing libraries..."
 arduino-cli lib install "IRremote@4.4.1"
 arduino-cli lib install "DHT sensor library@1.4.6"
 arduino-cli lib install "Adafruit Unified Sensor@1.1.14"
-arduino-cli lib install "LiquidCrystal I2C@1.1.2"
 
 # 2. Compile
 echo "🔨 Compiling..."

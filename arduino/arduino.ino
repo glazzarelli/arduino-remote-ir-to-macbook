@@ -4,7 +4,6 @@
  * Hardware:
  *   - IR receiver          → pin 11
  *   - DHT11 temp/humidity  → pin 2
- *   - I2C LCD 1602         → A4 (SDA), A5 (SCL), addr 0x27
  *   - Status LEDs          → green pin 5, yellow pin 6, red pin 7
  *
  * Serial protocol (9600 baud):
@@ -15,8 +14,6 @@
 
 #include <IRremote.hpp>
 #include <DHT.h>
-#include <Wire.h>
-#include <LiquidCrystal_I2C.h>
 
 // ── Pin assignments ──────────────────────────────────────────────────────────
 #define IR_PIN    11
@@ -27,7 +24,6 @@
 
 // ── Peripherals ──────────────────────────────────────────────────────────────
 DHT dht(DHT_PIN, DHT11);
-LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 // ── State ────────────────────────────────────────────────────────────────────
 static unsigned long lastDhtRead   = 0;
@@ -45,28 +41,6 @@ static void updateLEDs(float temp) {
   digitalWrite(LED_RED, temp >= 65.0          ? HIGH : LOW);
 }
 
-/** Display room climate on LCD line 0.  Uses fixed-width formatting. */
-static void showRoomClimate(float temp, float hum) {
-  char line[17];
-  // "R:25.1C H:48%   "
-  dtostrf(temp, 4, 1, line);          // 4 chars: e.g. "25.1"
-  char buf[17];
-  snprintf(buf, sizeof(buf), "R:%sC H:%.0f%%", line, hum);
-  lcd.setCursor(0, 0);
-  lcd.print(buf);
-  // Pad to 16 chars to clear stale characters
-  for (uint8_t i = strlen(buf); i < 16; i++) lcd.print(' ');
-}
-
-/** Display Mac CPU temperature on LCD line 1. */
-static void showMacTemp(const char *tempStr) {
-  char buf[17];
-  snprintf(buf, sizeof(buf), "Mac CPU: %sC", tempStr);
-  lcd.setCursor(0, 1);
-  lcd.print(buf);
-  for (uint8_t i = strlen(buf); i < 16; i++) lcd.print(' ');
-}
-
 // ── Setup & Loop ─────────────────────────────────────────────────────────────
 
 void setup() {
@@ -75,17 +49,9 @@ void setup() {
   IrReceiver.begin(IR_PIN, ENABLE_LED_FEEDBACK);
   dht.begin();
 
-  lcd.init();
-  lcd.backlight();
-
   pinMode(LED_GRN, OUTPUT);
   pinMode(LED_YEL, OUTPUT);
   pinMode(LED_RED, OUTPUT);
-
-  lcd.setCursor(0, 0);
-  lcd.print("Waiting for Mac");
-  lcd.setCursor(0, 1);
-  lcd.print("connection...");
 }
 
 void loop() {
@@ -109,8 +75,6 @@ void loop() {
       Serial.print(t, 1);
       Serial.print(",");
       Serial.println(h, 1);
-
-      showRoomClimate(t, h);
     }
   }
 
@@ -123,7 +87,6 @@ void loop() {
 
         if (strncmp(serialBuf, "MAC:", 4) == 0) {
           const char *tempStr = serialBuf + 4;
-          showMacTemp(tempStr);
           updateLEDs(atof(tempStr));
         }
 

@@ -2,7 +2,7 @@
 
 Features:
   - Maps Samsung TV IR remote codes to macOS actions (volume, media controls)
-  - Sends Mac CPU temperature to the Arduino for LED + LCD display
+  - Sends Mac CPU temperature to the Arduino for LED display
   - Receives room temperature/humidity from a DHT11 sensor
   - Logs all telemetry to CSV for historical analysis
 """

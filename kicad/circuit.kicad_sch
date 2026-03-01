@@ -2,10 +2,10 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "a4686d1b-511a-4662-bbdb-7ed1f13db744")
+	(uuid "328a96a1-3673-450e-bc4b-bec69874543c")
 	(paper "A4")
 	(title_block
-		(title "Wokwi Arduino Circuit")
+		(title "Arduino Circuit")
 	)
 	(lib_symbols
 		(symbol "MCU_Module:Arduino_UNO_R3"
@@ -1247,206 +1247,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x04"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_01x04_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1764,7 +1564,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "1e0b544c-b923-48e3-8a4e-b3ca51b7a773")
+		(uuid "c4f94514-7370-43f3-a3f0-ed2fde822718")
 		(property "Reference" "U1"
 			(at 91.44 99.695 0.0000)
 			(effects
@@ -1784,104 +1584,104 @@
 			)
 		)
 		(pin "15"
-			(uuid "016372e8-309e-4883-8791-0efa3ac9970b")
+			(uuid "a962454a-eab4-4197-93db-f96b53bf250b")
 		)
 		(pin "16"
-			(uuid "1f12b0b6-cb7d-4ad8-90d2-9eaba9f66475")
+			(uuid "61f1adf9-1318-479f-a2a0-ae2d39779c51")
 		)
 		(pin "17"
-			(uuid "a48d69e1-89ed-4535-aa7a-62457bc303f2")
+			(uuid "1523a598-e02a-46ca-b8af-ed019e8632f6")
 		)
 		(pin "18"
-			(uuid "a8a3c895-3de8-4cc2-8441-f7ed47ae1852")
+			(uuid "ece95282-4c6c-4487-be30-b2f5e78673e6")
 		)
 		(pin "19"
-			(uuid "0c7d2549-1e5e-46b4-a372-4d25a4ca3d5c")
+			(uuid "58f9bdee-b1ab-4e44-9e38-4bcf950a436e")
 		)
 		(pin "20"
-			(uuid "d356d14d-6769-4b61-af98-0b591637771a")
+			(uuid "c3bd03b3-ea4b-44a8-95a8-178b2dc8f4a1")
 		)
 		(pin "21"
-			(uuid "a1ccbc6f-8f88-4021-8a7e-34b00d089f22")
+			(uuid "a6b4414e-b7ce-4ec9-b1b6-77d0cdf89114")
 		)
 		(pin "22"
-			(uuid "757de21d-33b4-4249-bd50-345e2b4643ea")
+			(uuid "b2e14807-7663-43c6-9554-6b2afaf33886")
 		)
 		(pin "23"
-			(uuid "c536edc8-2881-491c-9f53-0de84316de6e")
+			(uuid "b0f10b46-a0b7-49de-834a-5d68f1c1fd54")
 		)
 		(pin "24"
-			(uuid "6602a065-e1ab-4c6c-8e2a-74c1409dba48")
+			(uuid "09cb1c9e-577a-4c22-950b-84bdcea21818")
 		)
 		(pin "25"
-			(uuid "8c85376d-973a-45fe-9668-fe31d77dc1d1")
+			(uuid "b3d5b930-501b-4a28-bbd0-a93345579a80")
 		)
 		(pin "26"
-			(uuid "8672de01-cf03-453b-830a-90dcd20f93f5")
+			(uuid "fd6bf51a-b34f-4373-bbae-095713e03e23")
 		)
 		(pin "27"
-			(uuid "43ec9958-664b-4efb-87ff-e3e4a813030e")
+			(uuid "46fc3459-4d7d-4f5b-bdbb-211c86aa5701")
 		)
 		(pin "28"
-			(uuid "f1133177-48fa-4088-a274-3ee029d07cff")
+			(uuid "94186db2-d481-4713-878a-bab9d546a989")
 		)
 		(pin "1"
-			(uuid "7e343639-69bc-4127-b620-1d67e0d8699a")
+			(uuid "4315c75c-6053-4944-b17e-ab0b001d2d85")
 		)
 		(pin "8"
-			(uuid "3fdd11c2-62cc-4a8f-9223-e980db43e181")
+			(uuid "5966e2cc-4ac6-45ff-8e2c-f1f6bb4f221b")
 		)
 		(pin "29"
-			(uuid "56d01d37-864b-4459-a026-1686b5c19908")
+			(uuid "62a1eeba-728b-4aab-93e1-fc706fb20a98")
 		)
 		(pin "6"
-			(uuid "cd70c471-51f8-4bb6-8ede-9044a507c405")
+			(uuid "ff74d7f6-9f23-449b-b8f0-27dcf33545a8")
 		)
 		(pin "4"
-			(uuid "b52d1f3a-0fde-4fa6-9066-c2dfbb5c2c66")
+			(uuid "ce4fca2d-f272-4730-82ee-be6c5e98a70e")
 		)
 		(pin "7"
-			(uuid "90544881-6224-40d9-a1cf-b6bdbb08c6a2")
+			(uuid "4bf48304-9dd3-420f-a637-de27dc98af3e")
 		)
 		(pin "5"
-			(uuid "9cfd156e-5e81-4fd3-9693-fcf70e617067")
+			(uuid "75516fba-f49f-4a48-a5ea-5735f7b428ff")
 		)
 		(pin "3"
-			(uuid "3b521964-8e60-4530-af52-63fe4dd4bf95")
+			(uuid "431dcf85-2a05-49b9-bb35-defe17d12c85")
 		)
 		(pin "2"
-			(uuid "a5c557a1-0e0d-480e-a264-0eb6619d16fe")
+			(uuid "b43df0eb-e040-49e1-a409-9c5c4d4709ff")
 		)
 		(pin "30"
-			(uuid "28d5627a-a744-4950-85a4-f45bb2cfa7f8")
+			(uuid "7d32eab6-2347-400d-8f8c-ac898a8307aa")
 		)
 		(pin "9"
-			(uuid "79038afd-001c-449f-b952-1c6dea1c641e")
+			(uuid "267a2815-9ced-4e6e-9734-c1096fd94dd4")
 		)
 		(pin "10"
-			(uuid "220d2d43-302e-4f6f-a482-de945b4d8287")
+			(uuid "e7a7bf33-16e4-49d9-a73a-fb22a49289ce")
 		)
 		(pin "11"
-			(uuid "a74f7d25-8d6f-4f41-af55-68057506455e")
+			(uuid "c4618e97-385a-4b32-8935-bda4fe45db01")
 		)
 		(pin "12"
-			(uuid "89c715d8-e886-4268-9641-d3401dc4b942")
+			(uuid "7ea385fa-37e6-4478-8543-d4ad56ae95f1")
 		)
 		(pin "13"
-			(uuid "149d2601-808a-45ed-b9ea-c49dd95550c8")
+			(uuid "2ac492af-773d-4853-9b4c-511ce3226c2a")
 		)
 		(pin "14"
-			(uuid "4c7be706-d70b-402b-a791-50623361df52")
+			(uuid "e9c7c0a2-eb9a-4da2-acef-7ee1fc6f43cc")
 		)
 		(pin "31"
-			(uuid "45c80ba3-1980-47a2-918e-3935a98c0cf9")
+			(uuid "bccb4c00-1160-497f-8be8-8dab2679f8ce")
 		)
 		(pin "32"
-			(uuid "79094dc8-3e71-4b71-9035-10dbce6d42eb")
+			(uuid "94b527b2-d534-473e-9759-9c246766d32a")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "U1")
 					(unit 1)
 				)
@@ -1897,7 +1697,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "bd428426-ab62-41c5-8c34-4cc9f74c5aaf")
+		(uuid "9d940e85-ae84-4200-95fe-ab18af4e5c8c")
 		(property "Reference" "U2"
 			(at 27.94 30.48 0.0000)
 			(effects
@@ -1917,17 +1717,17 @@
 			)
 		)
 		(pin "2"
-			(uuid "5042ffbf-afc7-497f-a112-55ecea967ab3")
+			(uuid "ba547e0e-bd16-4013-84f5-e249e0794cb3")
 		)
 		(pin "3"
-			(uuid "f493fded-f981-4ad9-beff-6305f844fa12")
+			(uuid "122f3f37-b5b0-4a5d-afd0-dc0693e91ab9")
 		)
 		(pin "1"
-			(uuid "da19ab9a-66c7-4190-8ba6-ea523e48613b")
+			(uuid "7938f989-7c65-44c3-9f29-99dbe61e408a")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "U2")
 					(unit 1)
 				)
@@ -1943,7 +1743,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "5655d10f-a25e-4707-a73b-0a1a4a237901")
+		(uuid "8d2d8faa-2b14-4e07-a79e-d80926aee757")
 		(property "Reference" "U3"
 			(at 34.29 57.15 0.0000)
 			(effects
@@ -1963,70 +1763,21 @@
 			)
 		)
 		(pin "3"
-			(uuid "77daefc5-9cbf-4d45-a9db-678d6f710e12")
+			(uuid "4f8ff460-2793-44e9-ae5a-a244f435db44")
 		)
 		(pin "1"
-			(uuid "1ad81714-a67f-41f8-bbe0-bac5002adf3e")
+			(uuid "f2ccb0bc-7577-40e0-93f4-0585718f34e5")
 		)
 		(pin "4"
-			(uuid "e8c66eef-b01e-4046-99b8-cd86d79804e6")
+			(uuid "f6978138-e6ff-4a43-bd4f-3662c8b5b1dc")
 		)
 		(pin "2"
-			(uuid "c29a316c-c3c3-4da1-832b-eafb50b53191")
+			(uuid "87d5067c-cd80-48ac-8fe1-87b52dec6181")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 165.1 73.66 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced no)
-		(uuid "e267165f-40d2-4900-82cd-fcc3f04466c1")
-		(property "Reference" "J1"
-			(at 165.1 78.74 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD_16x2_I2C"
-			(at 165.1 66.04 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "bd511363-e911-4b9e-b0f5-ec2b0207348d")
-		)
-		(pin "2"
-			(uuid "8f8fa5ad-7028-4561-b3bf-9a705e79f869")
-		)
-		(pin "3"
-			(uuid "f84b33e0-0431-438c-b1e2-c85848ab682a")
-		)
-		(pin "4"
-			(uuid "13c5da0c-ba73-45e7-ab28-f1eb9fb8aeb3")
-		)
-		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
-					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -2041,7 +1792,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "0be9ad08-def1-44b8-b65c-e9da662f71c1")
+		(uuid "3eba8994-3e30-4e7f-8980-70015500a21a")
 		(property "Reference" "R1"
 			(at 42.672 104.14 90)
 			(effects
@@ -2061,14 +1812,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3039bd1-3dd0-44ed-a473-471fd596c77d")
+			(uuid "684fc4df-6cdb-47bd-8d72-e963812a93d3")
 		)
 		(pin "2"
-			(uuid "014f8925-8757-4d01-b172-7f6ea047bae7")
+			(uuid "cbc8de55-03f7-4a96-ab9b-54506f972195")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "R1")
 					(unit 1)
 				)
@@ -2084,7 +1835,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "e62af316-a93f-478f-8d2d-7dbaaf4f1510")
+		(uuid "d3806ecc-d552-4cee-9923-9c0a69ccf5f2")
 		(property "Reference" "D1"
 			(at 40.64 119.38 0.0000)
 			(effects
@@ -2104,14 +1855,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "e7aed4c6-0e91-4c50-8cba-d33fb9ae0632")
+			(uuid "adaa2fb4-5a62-4b55-9c51-9af6d4fe4d48")
 		)
 		(pin "2"
-			(uuid "cef682ff-7251-4581-8f52-3bef1dee96e3")
+			(uuid "518660e2-3426-411d-98a9-91938af9d757")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "D1")
 					(unit 1)
 				)
@@ -2127,7 +1878,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "48d9b59a-311a-4481-8af9-ca2b60c84406")
+		(uuid "6d98e229-fb51-43b5-9ae0-562957d79208")
 		(property "Reference" "R2"
 			(at 60.452 104.14 90)
 			(effects
@@ -2147,14 +1898,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "981f384c-616e-4af0-9b0c-c3ef5ef9f11a")
+			(uuid "a3740a35-1726-498c-81e8-733044eab00c")
 		)
 		(pin "2"
-			(uuid "8e36a4fe-8977-410a-9ec2-b8edf814b2e8")
+			(uuid "98174cf1-800f-43cf-a559-f4385c77627f")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "R2")
 					(unit 1)
 				)
@@ -2170,7 +1921,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "21fc70c9-0ae2-407c-8941-9079a9ede34f")
+		(uuid "4fbd04b7-eaeb-4c7d-afc6-e6cbeb8788d8")
 		(property "Reference" "D2"
 			(at 58.42 119.38 0.0000)
 			(effects
@@ -2190,14 +1941,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1119cbf-8c51-41d8-acf0-7fffd92d331a")
+			(uuid "c9c32a29-66e3-439d-99e3-bf631b909e21")
 		)
 		(pin "2"
-			(uuid "4f134f9f-43cb-41dd-8b5d-917076dfec30")
+			(uuid "3774a258-ca74-487c-a4b8-3c7c87a66a4a")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "D2")
 					(unit 1)
 				)
@@ -2213,7 +1964,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "0fa8b35e-d93c-4675-9c4e-a3631f7238a2")
+		(uuid "dc00a6f9-a08f-4ce3-9321-e31be1075a81")
 		(property "Reference" "R3"
 			(at 78.232 104.14 90)
 			(effects
@@ -2233,14 +1984,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7716c9a6-bbf8-4e5d-bb4e-783d99ec1f33")
+			(uuid "05902609-c13b-4f0e-80a2-5cd362793b82")
 		)
 		(pin "2"
-			(uuid "9d9a266a-1e40-4b6a-b57f-dd66cde15ab2")
+			(uuid "b2ae17c8-da46-4c7c-9c2a-aedc2fd80880")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "R3")
 					(unit 1)
 				)
@@ -2256,7 +2007,7 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "24c6427f-d538-4ba2-adfc-7f7d781f8b4f")
+		(uuid "92111a36-ef75-47a7-ad2e-4f50afbf4c2d")
 		(property "Reference" "D3"
 			(at 76.2 119.38 0.0000)
 			(effects
@@ -2276,14 +2027,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "9fcbe738-4c44-45b8-a294-21b2e9852449")
+			(uuid "dbd402fb-7fc4-4b75-8207-7f02489d0427")
 		)
 		(pin "2"
-			(uuid "0aed1434-553b-4c41-91f9-04aba70decc8")
+			(uuid "f0d61f2b-6391-49cd-9d3b-ecc1bdda275f")
 		)
 		(instances
-			(project "Wokwi Arduino Circuit"
-				(path "/a4686d1b-511a-4662-bbdb-7ed1f13db744"
+			(project "Arduino Circuit"
+				(path "/328a96a1-3673-450e-bc4b-bec69874543c"
 					(reference "D3")
 					(unit 1)
 				)
@@ -2298,7 +2049,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1fae726d-8b38-4548-aa80-c91de93339d0")
+		(uuid "2c096389-65ea-4827-b5f2-9b444cef559a")
 	)
 	(wire
 		(pts
@@ -2308,7 +2059,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4dd22dde-5954-4b6d-9635-4f2ca0982d24")
+		(uuid "65edd754-01c2-4f08-8b38-a4aedb26bea9")
 	)
 	(wire
 		(pts
@@ -2318,7 +2069,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c621a74-6067-45e3-b187-746c94264ec1")
+		(uuid "e304d25a-76e6-4dba-b75f-356eaa370755")
 	)
 	(wire
 		(pts
@@ -2328,7 +2079,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d62848dc-e971-4fc1-9244-7e92dde860d0")
+		(uuid "b7ab6a60-9162-4231-b9a9-ae0f88e148bd")
 	)
 	(wire
 		(pts
@@ -2338,27 +2089,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bbfbd70a-0c60-4858-8a14-9a64cc05788b")
-	)
-	(wire
-		(pts
-			(xy 114.3 86.36) (xy 121.92 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34f24d42-0c04-47a8-b3cf-6e64b287fa75")
-	)
-	(wire
-		(pts
-			(xy 114.3 88.9) (xy 121.92 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f6c1a4e-6d9a-4c09-8eb3-747249df6b0c")
+		(uuid "5f517627-cff9-4cc0-8206-af0ff32846c4")
 	)
 	(wire
 		(pts
@@ -2368,7 +2099,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3cb2aaf0-6c80-4e0e-9e19-fc224ef8f0c9")
+		(uuid "32143ff9-f8c6-43e6-b736-47d29f292cc9")
 	)
 	(wire
 		(pts
@@ -2378,7 +2109,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61a06b45-026e-4e78-bd7b-cd4405688139")
+		(uuid "ecdb4880-efe9-4fd2-b13a-451d5aa1b62f")
 	)
 	(wire
 		(pts
@@ -2388,7 +2119,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "915133d7-375a-45dc-b7c7-63b75deb4cbe")
+		(uuid "67828523-6a45-4044-90c8-928c1c1f0bb4")
 	)
 	(wire
 		(pts
@@ -2398,7 +2129,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7e03b258-6fc1-40be-97b0-ad802a8d4d18")
+		(uuid "b61bbbf5-fe27-41ee-8e20-610d1c0c0262")
 	)
 	(wire
 		(pts
@@ -2408,7 +2139,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf0f2c1c-8da0-4d9e-8027-4797049347a9")
+		(uuid "c78f2bde-6396-4b5a-905a-e1a3ab323d72")
 	)
 	(wire
 		(pts
@@ -2418,7 +2149,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b51ea76-b4e3-4b9f-9e1c-2980e46bd09f")
+		(uuid "4c1d2c96-c94c-4fd2-973d-b9a48a1a0451")
 	)
 	(wire
 		(pts
@@ -2428,7 +2159,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4177cab3-6fe2-4bae-9ad1-af2db93757ac")
+		(uuid "b384d178-2404-41ba-ae1c-6d30d1393854")
 	)
 	(wire
 		(pts
@@ -2438,47 +2169,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73d32ca2-b71c-4415-85b8-f73b38151b62")
-	)
-	(wire
-		(pts
-			(xy 152.4 71.12) (xy 160.02 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c779d8a1-665b-4e74-b867-f6efad3b0bb7")
-	)
-	(wire
-		(pts
-			(xy 152.4 73.66) (xy 160.02 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "913c09dd-16d2-4f7d-9659-5aa61838829d")
-	)
-	(wire
-		(pts
-			(xy 152.4 76.2) (xy 160.02 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a132919-c6f2-485b-86e1-fbf6470cfb4d")
-	)
-	(wire
-		(pts
-			(xy 152.4 78.74) (xy 160.02 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48e1e217-3f50-464c-8181-4716eea43dfa")
+		(uuid "59c04d80-968a-45ad-9548-c61233a21d07")
 	)
 	(wire
 		(pts
@@ -2488,7 +2179,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5c8a378-ab27-4cd2-a4d3-a8aa7f2c2f39")
+		(uuid "46d29573-38c0-42cf-b527-d205d2dbd5bb")
 	)
 	(wire
 		(pts
@@ -2498,7 +2189,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c305f466-e85a-498d-9958-4795a8bd2701")
+		(uuid "8ea39e3a-7d91-4016-b6ec-6b3feb4db1e2")
 	)
 	(wire
 		(pts
@@ -2508,7 +2199,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf5fd960-4aa8-4fea-982a-ce1828132308")
+		(uuid "5d94701b-0ab4-4121-983d-66f4d046ffd7")
 	)
 	(wire
 		(pts
@@ -2518,7 +2209,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c1dc4471-b8c4-46bb-bc69-e0ab47ef3386")
+		(uuid "4d666d3e-bbe5-4084-88e6-45db6a15bef0")
 	)
 	(wire
 		(pts
@@ -2528,7 +2219,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ed41cd9-4a54-4090-b9c5-1edfd625a309")
+		(uuid "17e6cf7b-2e85-45a6-bb8c-5f5dcf12c363")
 	)
 	(wire
 		(pts
@@ -2538,7 +2229,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e9b45fc-d511-46f9-8f67-49020860ac84")
+		(uuid "fec0ac04-b683-4a1a-a8e9-f9fea3fc8ad7")
 	)
 	(wire
 		(pts
@@ -2548,7 +2239,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e0af348-9f1c-409f-b153-4cbf3ab84953")
+		(uuid "1335cdbe-42b1-43c7-aa8d-3979b4e9b9a6")
 	)
 	(wire
 		(pts
@@ -2558,7 +2249,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "819eb4f6-0abe-4fa7-8193-6926ea4790cc")
+		(uuid "022092bb-e884-4ec5-98ad-23d2186a8ab1")
 	)
 	(wire
 		(pts
@@ -2568,7 +2259,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "405b91f0-bad8-4596-a4f4-a92df45bec9c")
+		(uuid "cec8ebdd-83df-420d-a881-7b3deb2934b0")
 	)
 	(label "IR_DAT"
 		(at 81.28 88.9 0)
@@ -2578,7 +2269,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0fc74fa9-516d-4909-86d5-8279b8d609d2")
+		(uuid "d7c4898d-3c3b-4455-ab21-fcb031382aa9")
 	)
 	(label "DHT_DAT"
 		(at 81.28 66.04 0)
@@ -2588,7 +2279,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0530f9b1-bd32-478e-8e11-94afce4197b1")
+		(uuid "c9d8fa7b-9bb9-4f98-87db-7246456e593a")
 	)
 	(label "LED_RED"
 		(at 81.28 78.74 0)
@@ -2598,7 +2289,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7070ba27-74e5-4445-ab0c-ffc8fa8ea77e")
+		(uuid "53eebe2b-7c7d-4c51-9df6-63e6c2d1c49b")
 	)
 	(label "LED_YEL"
 		(at 81.28 76.2 0)
@@ -2608,7 +2299,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b0fce1c2-c1ab-4cbb-9288-ad7118d04637")
+		(uuid "43c79434-a134-4d53-b7a9-a7c17d405b7e")
 	)
 	(label "LED_GRN"
 		(at 81.28 73.66 0)
@@ -2618,27 +2309,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0b2f71fe-fb7d-4c37-81aa-c8b7b3002688")
-	)
-	(label "LCD_SDA"
-		(at 121.92 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6db939c9-908f-4e5f-a1ba-faeb0b230a91")
-	)
-	(label "LCD_SCL"
-		(at 121.92 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2ee6980c-35f6-49bd-aef4-ce7f16811f8b")
+		(uuid "95865859-ac1e-452e-a74f-9a69980c283e")
 	)
 	(label "+5V"
 		(at 109.22 43.18 0)
@@ -2648,7 +2319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6a37b0e7-6fe2-40ec-8034-a5368e20092c")
+		(uuid "335a1b2a-37eb-4ab0-9575-8debda9338ad")
 	)
 	(label "GND"
 		(at 101.6 111.76 0)
@@ -2658,7 +2329,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2a6dc4fb-7042-4031-8216-3c4eeb0c478c")
+		(uuid "72c80a9c-b733-4312-b2e9-cd2a333f97b3")
 	)
 	(label "+5V"
 		(at 55.88 17.78 0)
@@ -2668,7 +2339,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "681b4481-026a-46c7-a0c8-7833c971fc7d")
+		(uuid "27c6d6ca-3b24-4c80-821a-ac924a756836")
 	)
 	(label "IR_DAT"
 		(at 55.88 22.86 0)
@@ -2678,7 +2349,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ba0851a7-fff0-41a6-9602-038919cc37c7")
+		(uuid "355ea7c0-392b-44f1-b6ca-b5b695481331")
 	)
 	(label "GND"
 		(at 55.88 27.94 0)
@@ -2688,7 +2359,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a12a2987-8b8d-4096-ad52-e2605a0729bf")
+		(uuid "44d23995-ee71-4deb-9a4b-5c53b1461d9c")
 	)
 	(label "+5V"
 		(at 40.64 35.56 0)
@@ -2698,7 +2369,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "029bf147-e79f-462f-8c44-3915c9196899")
+		(uuid "4e795996-e982-48f0-9b96-4cc7e0aed4b9")
 	)
 	(label "DHT_DAT"
 		(at 53.34 50.8 0)
@@ -2708,7 +2379,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d6eae297-14f9-440c-a59b-f87f59d51818")
+		(uuid "5fd54b43-6c6e-49c6-8129-53db9854970b")
 	)
 	(label "GND"
 		(at 40.64 66.04 0)
@@ -2718,47 +2389,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4ba7dea3-7742-4a47-9b92-0fc3c85bb0b1")
-	)
-	(label "GND"
-		(at 152.4 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cf7d1145-c0f7-42f0-8213-ba0f8a8fa546")
-	)
-	(label "+5V"
-		(at 152.4 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "11082536-0608-4a2d-8962-7c8befe50293")
-	)
-	(label "LCD_SDA"
-		(at 152.4 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4a5ff812-7ac4-4784-bf29-4deee9f237bd")
-	)
-	(label "LCD_SCL"
-		(at 152.4 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "12cc566c-5b4a-4a18-b0a6-8128413b99c4")
+		(uuid "2bf99226-2107-40ac-aa72-27a171caa96a")
 	)
 	(label "LED_RED"
 		(at 43.18 95.25 0)
@@ -2768,7 +2399,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "34b99478-67bd-4cf9-a5b8-4f408e9c9fa2")
+		(uuid "0e51fdae-326e-41b8-9aa2-761f606028c2")
 	)
 	(label "GND"
 		(at 46.99 121.92 0)
@@ -2778,7 +2409,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2aa1d44b-1fcf-4283-81b0-aef685dfe98c")
+		(uuid "8b0ba49d-49ab-4571-8d0f-050cba8c06d1")
 	)
 	(label "LED_YEL"
 		(at 60.96 95.25 0)
@@ -2788,7 +2419,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b6ffe7f8-d105-42f3-955d-6b1709735cc3")
+		(uuid "325d7ad8-67c7-4e6f-8066-3bf1e70aba15")
 	)
 	(label "GND"
 		(at 64.77 121.92 0)
@@ -2798,7 +2429,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e3aaff22-7b31-430b-a5ce-6013c779aec2")
+		(uuid "3d0dcc2c-cfaa-4ccd-ab96-3d377a441885")
 	)
 	(label "LED_GRN"
 		(at 78.74 95.25 0)
@@ -2808,7 +2439,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6872b37c-c14a-416c-a122-8b5ffcbe2281")
+		(uuid "c1b9d233-406a-479e-a07c-f29836b3881f")
 	)
 	(label "GND"
 		(at 82.55 121.92 0)
@@ -2818,7 +2449,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "952f49c8-977d-436e-8bc9-4fa4f7fdcffe")
+		(uuid "430823fe-7b59-44ce-9664-0ce904416ee9")
 	)
 	(sheet_instances
 		(path "/"
